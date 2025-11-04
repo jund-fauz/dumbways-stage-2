@@ -1,15 +1,15 @@
 import express from 'express'
-import productRoutes from './routes/product-route'
-import orderRoutes from './routes/order-route'
+import postRouter from './routes/post'
+import userRouter from './routes/user'
+import dotenv from 'dotenv'
 
 const app = express()
-const PORT = 3000
+dotenv.config()
 
 app.use(express.json())
+app.use('/api/v1', postRouter)
+app.use('/api/v1', userRouter)
 
-app.use('/api/v1', productRoutes)
-app.use('/api/v1', orderRoutes)
-
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`)
+app.listen(process.env.PORT, () => {
+	console.log('Server is running')
 })

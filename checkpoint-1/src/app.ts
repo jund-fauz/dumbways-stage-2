@@ -1,12 +1,14 @@
+import dotenv from 'dotenv'
 import express from 'express'
-import router from './routes/post-route'
+import router from './routes/product'
+
+dotenv.config()
 
 const app = express()
-const PORT = 3000
-
 app.use(express.json())
+
 app.use('/api/v1', router)
 
-app.listen(PORT, () => {
-	console.log('Server is running')
+app.listen(process.env.PORT || 3000, () => {
+  console.log('server is running')
 })
