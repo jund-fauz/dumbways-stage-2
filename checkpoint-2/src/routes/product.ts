@@ -1,13 +1,10 @@
 import express from 'express'
-import { createProduct, deleteProduct, getProduct, getProducts, updateProduct, updateStock } from '../controllers/product'
+import { createProduct, getProducts } from '../controllers/product'
+import { authenticate, isSupplier } from '../middleware/auth'
 
 const router = express.Router()
 
-router.get('/products', getProducts)
-router.get('/product/:id', getProduct)
-router.post('/product', createProduct)
-router.put('/product/:id', updateProduct)
-router.delete('/product/:id', deleteProduct)
-router.post('/suppliers/stock', updateStock)
+router.get('/suppliers/products', authenticate, isSupplier, getProducts)
+router.post('/products/add', authenticate, isSupplier, createProduct)
 
 export default router
